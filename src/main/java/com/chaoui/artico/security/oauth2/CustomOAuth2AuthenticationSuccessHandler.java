@@ -24,7 +24,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Component
-public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccessHandler {
+public class CustomOAuth2AuthenticationSuccessHandler implements AuthenticationSuccessHandler {
     /*
      * Executed immediately after a successful Google login.
      * Generate your JWT tokens
@@ -35,9 +35,9 @@ public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccess
     private final UserService userService;
     private final ObjectMapper objectMapper;
 
-    public OAuth2AuthenticationSuccessHandler(JwtService jwtService,
-                                              UserService userService,
-                                              ObjectMapper objectMapper) {
+    public CustomOAuth2AuthenticationSuccessHandler(JwtService jwtService,
+                                                    UserService userService,
+                                                    ObjectMapper objectMapper) {
         this.jwtService = jwtService;
         this.userService = userService;
         this.objectMapper = objectMapper;

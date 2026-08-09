@@ -2,8 +2,8 @@ package com.chaoui.artico.security;
 
 import com.chaoui.artico.security.jwt.CustomJwtAuthenticationFilter;
 import com.chaoui.artico.security.jwt.JwtProperties;
+import com.chaoui.artico.security.oauth2.CustomOAuth2AuthenticationSuccessHandler;
 import com.chaoui.artico.security.oauth2.CustomOidcUserService;
-import com.chaoui.artico.security.oauth2.OAuth2AuthenticationSuccessHandler;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -27,7 +27,7 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http,
                                            CustomJwtAuthenticationFilter customJwtAuthenticationFilter,
                                            CustomOidcUserService customOidcUserService,
-                                           OAuth2AuthenticationSuccessHandler oAuth2AuthenticationSuccessHandler,
+                                           CustomOAuth2AuthenticationSuccessHandler customOAuth2AuthenticationSuccessHandler,
                                            CustomAuthEntryPoint customAuthEntryPoint) throws Exception {
         return http
             .csrf(csrf -> csrf.disable())
@@ -48,7 +48,7 @@ public class SecurityConfig {
 //                )
                 .userInfoEndpoint(endPoint -> endPoint
                     .oidcUserService(customOidcUserService))
-                .successHandler(oAuth2AuthenticationSuccessHandler)
+                .successHandler(customOAuth2AuthenticationSuccessHandler)
             )
             .exceptionHandling(exception ->
                 exception.authenticationEntryPoint(customAuthEntryPoint) // wins over oauth2Login's default (redirection to login page)
