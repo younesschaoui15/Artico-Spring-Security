@@ -10,7 +10,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/authors")
+@PreAuthorize("hasAnyRole('MODERATOR', 'ADMIN', 'SUPER_ADMIN')")
+@RequestMapping("/api/author")
 public class AuthorController {
 
     private final AuthorService authorService;
@@ -20,9 +21,12 @@ public class AuthorController {
         this.authorService = authorService;
     }
 
+    @GetMapping("/test-access")
+    public ResponseEntity<String> testAccess() {
+        return ResponseEntity.ok("Access granted");
+    }
 
     @GetMapping("/")
-    @PreAuthorize("hasAllRoles('MODERATOR', 'AUTHOR')")
     public List<Author> getAuthors() {
         return authorService.getAllAuthors();
     }

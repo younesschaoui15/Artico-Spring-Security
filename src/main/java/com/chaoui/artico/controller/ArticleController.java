@@ -11,12 +11,14 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/article")
+@PreAuthorize("hasAnyRole('AUTHOR')")
+@RequestMapping("/api/article")
 public class ArticleController {
 
     private final ArticleService articleService;
@@ -26,12 +28,17 @@ public class ArticleController {
         this.articleService = articleService;
     }
 
+    @GetMapping("/test-access")
+    public ResponseEntity<String> testAccess() {
+        return ResponseEntity.ok("Access granted");
+    }
+
     @GetMapping("/all")
     public List<Article> getAllArticles() {
         return articleService.getAllArticles();
     }
 
-    @GetMapping("")
+    @GetMapping("/pagination")
     public Page<Article> getAllArticles(@RequestParam Integer page,
                                         @RequestParam Integer size,
                                         @RequestParam @Nullable Sort.Direction sort) {
@@ -86,5 +93,11 @@ public class ArticleController {
         } catch (EntityNotFoundException e) {
             return ResponseEntity.notFound().build();
         }
+    }
+
+    @DeleteMapping("/all")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<String> deleteAllArticles() {
+        return ResponseEntity.ok("All articles deleted");
     }
 }
