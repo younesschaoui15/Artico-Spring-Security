@@ -2,7 +2,7 @@ package com.chaoui.artico.service;
 
 import com.chaoui.artico.entity.User;
 import com.chaoui.artico.enums.UserStatus;
-import com.chaoui.artico.exception.UserAlreadyExistsException;
+import com.chaoui.artico.exception.UserAlreadyRegisteredException;
 import com.chaoui.artico.repository.UserRepository;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
@@ -23,9 +23,9 @@ public class UserService {
         return userRepository.findByEmail(email);
     }
 
-    public User createNewUser(OidcUser oidcUser) throws UserAlreadyExistsException {
+    public User registerNewUser(OidcUser oidcUser) throws UserAlreadyRegisteredException {
         if (userRepository.findByEmail(oidcUser.getEmail()).isPresent()) {
-            throw new UserAlreadyExistsException("User with email address '%s' already exists.".formatted(oidcUser.getEmail()));
+            throw new UserAlreadyRegisteredException("User with email address '%s' already registered.".formatted(oidcUser.getEmail()));
         }
 
         User user = new User();

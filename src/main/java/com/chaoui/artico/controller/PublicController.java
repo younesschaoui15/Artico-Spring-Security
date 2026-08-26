@@ -15,6 +15,13 @@ import java.util.Map;
 @RequestMapping("/api/public")
 public class PublicController {
 
+    @GetMapping("/test-access")
+    public ResponseEntity<Map<String, Object>> testAccess() {
+        return ResponseEntity.ok(Map.of(
+            "Message", "Access granted (Public endpoint)"
+        ));
+    }
+
     /**
      * Health check endpoint - useful for load balancers and monitoring.
      */

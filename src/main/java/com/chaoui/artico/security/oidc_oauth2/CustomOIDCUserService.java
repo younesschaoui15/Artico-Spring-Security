@@ -1,7 +1,7 @@
 package com.chaoui.artico.security.oidc_oauth2;
 
 import com.chaoui.artico.entity.User;
-import com.chaoui.artico.exception.UserAlreadyExistsException;
+import com.chaoui.artico.exception.UserAlreadyRegisteredException;
 import com.chaoui.artico.model.CustomOidcUser;
 import com.chaoui.artico.service.UserService;
 import org.springframework.beans.factory.annotation.Value;
@@ -9,9 +9,9 @@ import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserRequest;
 import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserService;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Component
+@Service
 public class CustomOIDCUserService extends OidcUserService {
 
     private final UserService userService;
@@ -26,20 +26,23 @@ public class CustomOIDCUserService extends OidcUserService {
     public OidcUser loadUser(OidcUserRequest userRequest) throws OAuth2AuthenticationException {
         OidcUser user = super.loadUser(userRequest);
 
-        System.out.println("""
-            ### Custom OIDC User Service ###
+        System.out.printf("""
+            ### Custom OIDC User Service (Default User): ###
                 # User : %s
                 # Email Verified : %s
-            """.formatted(
+            %n""",
             user.getPreferredUsername(),
-            user.getEmailVerified()));
+            user.getEmailVerified());
 
-        //Here we can this information to create new user in the database
+        //Create new user in the database
         try {
-            User userEntity = userService.createNewUser(user);
-            System.out.println("# New User created : " + userEntity);
-        } catch (UserAlreadyExistsException e) {
-            System.out.printf("# User with email '%s' already exists%n", user.getEmail());
+            User userEntity = userService.registerNewUser(user);
+            System.out.printf("""
+                # New user registered :
+                    %s
+                %n""",  userEntity);
+        } catch (UserAlreadyRegisteredException e) {
+            System.out.printf("# User with email '%s' already registered %n", user.getEmail());
         }
 
         CustomOidcUser customUser = new CustomOidcUser(user, clientId);

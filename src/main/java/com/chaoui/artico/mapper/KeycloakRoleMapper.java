@@ -4,27 +4,15 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public abstract class KeycloakRoleMapper {
 
     public static Set<GrantedAuthority> convert(Map<String, Object> realmAccessRolesMap, Map<String, Object> clientAccessRolesMap) {
-        Set<GrantedAuthority> authorities = new HashSet<>();
-        List<Map<String, Object>> accessRolesMap = List.of(realmAccessRolesMap, clientAccessRolesMap);
-
-        accessRolesMap.forEach(map ->
-            Optional.ofNullable(map)
-                .ifPresent(access -> {
-                    if (access.get("roles") instanceof Collection<?> roles) {
-                        roles.stream()
-                            .filter(String.class::isInstance)
-                            .map(role -> ((String) role).toUpperCase())
-                            .map(role -> new SimpleGrantedAuthority(role.startsWith("ROLE_") ? role : "ROLE_" + role))
-                            .forEach(authorities::add);
-                    }
-                })
-        );
-
-        return authorities;
+        return getAuthorities(realmAccessRolesMap, clientAccessRolesMap)
+            .stream()
+            .map(authority -> new SimpleGrantedAuthority("ROLE_" + authority.getAuthority()))
+            .collect(Collectors.toSet());
     }
 
     public static Set<GrantedAuthority> getAuthorities(Map<String, Object> realmAccessAuthoritiesMap, Map<String, Object> clientAccessAuthoritiesMap) {
