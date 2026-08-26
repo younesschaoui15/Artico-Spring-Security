@@ -4,6 +4,7 @@ import com.chaoui.artico.entity.User;
 import com.chaoui.artico.exception.UserAlreadyRegisteredException;
 import com.chaoui.artico.model.CustomOidcUser;
 import com.chaoui.artico.service.UserService;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserRequest;
 import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserService;
@@ -23,7 +24,7 @@ public class CustomOIDCUserService extends OidcUserService {
     }
 
     @Override
-    public OidcUser loadUser(OidcUserRequest userRequest) throws OAuth2AuthenticationException {
+    public OidcUser loadUser(@NonNull OidcUserRequest userRequest) throws OAuth2AuthenticationException {
         OidcUser user = super.loadUser(userRequest);
 
         System.out.printf("""
@@ -34,9 +35,12 @@ public class CustomOIDCUserService extends OidcUserService {
             user.getPreferredUsername(),
             user.getEmailVerified());
 
+        CustomOidcUser customUser = new CustomOidcUser(user, clientId);
+//        System.out.println("# Custom User : " + customUser);
+
         //Create new user in the database
         try {
-            User userEntity = userService.registerNewUser(user);
+            User userEntity = userService.registerNewUser(customUser);
             System.out.printf("""
                 # New user registered :
                     %s
@@ -44,9 +48,6 @@ public class CustomOIDCUserService extends OidcUserService {
         } catch (UserAlreadyRegisteredException e) {
             System.out.printf("# User with email '%s' already registered %n", user.getEmail());
         }
-
-        CustomOidcUser customUser = new CustomOidcUser(user, clientId);
-//        System.out.println("# Custom User : " + customUser);
 
         //Add the user details to the "Security context holder"
         return customUser;

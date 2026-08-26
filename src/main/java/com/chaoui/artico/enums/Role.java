@@ -1,9 +1,10 @@
 package com.chaoui.artico.enums;
 
-@Deprecated
 public enum Role {
-    ROLE_VISITOR,
-    ROLE_AUTHOR,
+    ROLE_SUPER_ADMIN,
     ROLE_ADMIN,
-    ROLE_SUPER_ADMIN;
+    ROLE_MODERATOR,
+    ROLE_AUTHOR,
+    ROLE_VISITOR,
+    ROLE_USER
 }
