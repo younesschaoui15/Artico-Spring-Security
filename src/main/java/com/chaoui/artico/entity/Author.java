@@ -10,6 +10,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
+import org.hibernate.annotations.BatchSize;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,7 +26,8 @@ public class Author extends User {
     private String nickname;
 
     @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    @JsonIgnore
+    @BatchSize(size = 20)
+    @JsonIgnore //To not include articles in the response when fetching an author (No additional query needed for Articles list)
     private List<Article> articles = new ArrayList<>();
 
     @Override
