@@ -14,7 +14,7 @@ import java.util.Map;
 
 @RestController
 @PreAuthorize("hasAnyRole('MODERATOR', 'ADMIN', 'SUPER_ADMIN')")
-@RequestMapping("/api/author")
+@RequestMapping("/api/v1/author")
 public class AuthorController {
 
     private final AuthorService authorService;

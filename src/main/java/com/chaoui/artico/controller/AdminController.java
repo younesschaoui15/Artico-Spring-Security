@@ -12,7 +12,7 @@ import java.util.Map;
 
 @RestController
 @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN')")
-@RequestMapping("/api/admin")
+@RequestMapping("/api/v1/admin")
 public class AdminController {
 
     @GetMapping("/test-access")

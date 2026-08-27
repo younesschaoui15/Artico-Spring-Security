@@ -33,7 +33,7 @@ public class SecurityConfig {
 
         return http
             // Disable CSRF for stateless APIs (tokens provide protection)
-            .csrf(csrf -> csrf.disable())
+            .csrf(conf -> conf.disable())
             // Use stateless sessions - no server-side session storage
             .sessionManagement(session ->
                 session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
@@ -42,7 +42,7 @@ public class SecurityConfig {
                 .requestMatchers(
                     authRequestMapping + "/**",
                     "/login/**", "/logout/**", "/oauth2/**",
-                    "/api/public/**",
+                    "/api/v1/public/**",
                     "/swagger-ui/**", "/v3/api-docs/**",
                     "/actuator/health"
                 ).permitAll()
@@ -68,7 +68,7 @@ public class SecurityConfig {
                 )
                 //Overrides the default /login page URL and redirects unauthenticated users directly to that URI instead of showing Spring's picker page
                 //.loginPage("/oauth2/authorization/keycloak")
-                //.defaultSuccessUrl("/api/public/info", true) //To redirect always to a specific page after successful login
+                //.defaultSuccessUrl("/api/v1/public/info", true) //To redirect always to a specific page after successful login
             )
             .logout(logout -> logout
                 .logoutSuccessHandler(oidcLogout)

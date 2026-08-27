@@ -12,7 +12,7 @@ import java.util.Map;
  * No authentication is required for these endpoints.
  */
 @RestController
-@RequestMapping("/api/public")
+@RequestMapping("/api/v1/public")
 public class PublicController {
 
     @GetMapping("/test-access")

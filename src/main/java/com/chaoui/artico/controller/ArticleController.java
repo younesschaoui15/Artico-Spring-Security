@@ -21,7 +21,7 @@ import java.util.Map;
 
 @RestController
 @PreAuthorize("hasAnyRole('AUTHOR')")
-@RequestMapping("/api/article")
+@RequestMapping("/api/v1/article")
 public class ArticleController {
 
     private final ArticleService articleService;
