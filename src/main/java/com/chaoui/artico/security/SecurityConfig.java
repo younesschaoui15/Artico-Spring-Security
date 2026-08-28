@@ -40,11 +40,20 @@ public class SecurityConfig {
             )
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
+                    //Public authentication endpoints
                     authRequestMapping + "/**",
-                    "/login/**", "/logout/**", "/oauth2/**",
+                    "/login/**",
+                    "/logout/**",
+                    "/oauth2/**",
+                    //Public API endpoints
                     "/api/v1/public/**",
-                    "/swagger-ui/**", "/v3/api-docs/**",
-                    "/actuator/health"
+                    //Public Swagger endpoints
+                    "/swagger-ui/**",
+                    "/v3/api-docs/**",
+                    //Public Acuator endpoints
+                    "/actuator/health",
+                    //Public error endpoints
+                    "/error/**"
                 ).permitAll()
                 .requestMatchers("/actuator/**").hasAnyRole("ADMIN", "SUPER_ADMIN")
                 .requestMatchers("/api/**").authenticated()
@@ -57,7 +66,7 @@ public class SecurityConfig {
                 .jwt(conf -> conf
                     .jwtAuthenticationConverter(jwtAuthenticationConverter)
                 )
-//                .accessDeniedHandler(customAccessDeniedHandler) //for "403 Forbidden" access exceptions
+                //.accessDeniedHandler(customAccessDeniedHandler) //for "403 Forbidden" access exceptions
                 .authenticationEntryPoint(customAuthenticationEntryPoint) //for "401 Unauthorized" authentication exceptions
             )
             //Redirects to generated login page at /login and lists all configured OAuth2 clients as clickable links (e.g., Keycloak, Google, etc.)
@@ -75,7 +84,7 @@ public class SecurityConfig {
             )
             // Custom error handlers
             .exceptionHandling(ex -> ex
-//                .authenticationEntryPoint(customAuthenticationEntryPoint) //for "401 Unauthorized" authentication exceptions
+                //.authenticationEntryPoint(customAuthenticationEntryPoint) //for "401 Unauthorized" authentication exceptions
                 .accessDeniedHandler(customAccessDeniedHandler) //for "403 Forbidden" access exceptions
             )
             .build();
