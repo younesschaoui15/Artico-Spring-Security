@@ -5,8 +5,7 @@ import com.chaoui.artico.security.oidc_oauth2.KeycloakJwtPrincipalConverter;
 import com.chaoui.artico.security.oidc_oauth2.KeycloakJwtRolesConverter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.MediaType;
@@ -29,6 +28,7 @@ import java.util.Map;
 import java.util.Set;
 
 @Configuration
+@Slf4j
 public class BeansConfig {
 
     //Authority/Role Mapper for Resource Server authentication
@@ -81,8 +81,14 @@ public class BeansConfig {
     //Logout success handler
     @Bean
     OidcClientInitiatedLogoutSuccessHandler logoutSuccessHandler(ClientRegistrationRepository clientRegistrationRepository) {
+        String principal = (SecurityContextHolder.getContext().getAuthentication() != null)
+            ? SecurityContextHolder.getContext().getAuthentication().getName()
+            : "anonymous";
+
         OidcClientInitiatedLogoutSuccessHandler oidcLogout = new OidcClientInitiatedLogoutSuccessHandler(clientRegistrationRepository);
         oidcLogout.setPostLogoutRedirectUri("{baseUrl}/");
+
+        log.info("User '{}' is logging out", principal);
 
         return oidcLogout;
     }
@@ -94,8 +100,6 @@ public class BeansConfig {
     @Bean(name = "customAccessDeniedHandler") //This can be written as @Component too
     public AccessDeniedHandler accessDeniedHandler(ObjectMapper objectMapper) {
         return (request, response, accessDeniedException) -> {
-            final Logger log = LoggerFactory.getLogger(AccessDeniedHandler.class);
-
             String principal = (SecurityContextHolder.getContext().getAuthentication() != null)
                 ? SecurityContextHolder.getContext().getAuthentication().getName()
                 : "anonymous";
@@ -126,11 +130,7 @@ public class BeansConfig {
     @Bean(name = "customAuthenticationEntryPoint") //This can be written as @Component too
     public AuthenticationEntryPoint authenticationEntryPoint(ObjectMapper objectMapper) {
         return (HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) -> {
-            final Logger log = LoggerFactory.getLogger(AuthenticationEntryPoint.class);
-
             log.warn("Unauthenticated access attempt on {} {}: {}",
-                request.getMethod(), request.getRequestURI(), authException.getMessage());
-            System.out.printf("Unauthenticated access attempt on %s %s: %s",
                 request.getMethod(), request.getRequestURI(), authException.getMessage());
 
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
