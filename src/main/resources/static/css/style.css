@@ -1,0 +1,11 @@
+.yellow-highlight {
+    background-color: #f5dea5;
+}
+
+.green-highlight {
+    background-color: #8bcd84;
+}
+
+.validation-error {
+    color: #dc5b5b;
+}

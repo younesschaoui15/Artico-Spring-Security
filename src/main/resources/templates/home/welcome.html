@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+    <body th:object="${registrationModel}">
+        <h1 class="green-highlight">Hello: <span th:text="*{fullName}"></span></h1>
+        <h3>Username: <span th:text="*{username}"></span></h3>
+        <h3>Email: <span th:text="*{email}"></span></h3>
+        <h3>Password: <span th:text="*{password}"></span></h3>
+        <p>Welcome to the welcome page!</p>
+    </body>
+</html>

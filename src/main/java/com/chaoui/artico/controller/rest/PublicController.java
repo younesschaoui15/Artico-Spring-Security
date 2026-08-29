@@ -1,7 +1,10 @@
 package com.chaoui.artico.controller.rest;
 
+import com.chaoui.artico.dto.TestValidationDTO;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -19,6 +22,15 @@ public class PublicController {
     public ResponseEntity<Map<String, Object>> testAccess() {
         return ResponseEntity.ok(Map.of(
             "Message", "Access granted (Public endpoint)"
+        ));
+    }
+
+    @GetMapping("/test-validation")
+    public ResponseEntity<Map<String, Object>> testValidation(@Valid @RequestBody TestValidationDTO dto) {
+        System.out.println("# Test Validation DTO: " + dto);
+        return ResponseEntity.ok(Map.of(
+            "Message", "Validation test passed",
+            "Request", dto.toString()
         ));
     }
 

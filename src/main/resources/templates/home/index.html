@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+    <body>
+        <h1 class="yellow-highlight">Hello: <span th:text="${fullName}"></span></h1>
+        <p>Welcome to the home page!</p>
+
+        <section>
+            <form th:action="@{/home/hobbies}" method="post">
+                <label>
+                    <span for="hobby">Hobby</span>
+                    <input id="hobby" type="text" name="hobby" placeholder="What is your hobby?"/>
+                </label>
+                <button type="submit">Submit</button>
+            </form>
+        </section>
+    </body>
+</html>

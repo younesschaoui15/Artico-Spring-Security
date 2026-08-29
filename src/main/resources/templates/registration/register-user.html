@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<p>Registration page!</p>
+
+<section>
+    <form th:action="@{/registration/register}"
+          th:object="${registrationModel}"
+          method="post"
+          style="display: flex; flex-direction: column; gap: 10px; width: 500px;">
+        <label>
+            <span for="username">Username</span>
+            <input id="username" type="text" th:field="*{username}" name="username" placeholder="Username"/>
+        </label>
+        <span th:if="${#fields.hasErrors('username')}"
+              th:errors="*{username}"
+              th:errorclass="validation-error"></span>
+        <label>
+            <span for="full-name">Full name</span>
+            <input id="full-name" type="text" th:field="*{fullName}" name="full-name" placeholder="Full name"/>
+        </label>
+        <div th:if="${#fields.hasErrors('fullName')}"
+             th:errors="*{fullName}"
+             th:errorclass="validation-error"></div>
+        <label>
+            <span for="email">E-mail</span>
+            <input id="email" type="text" th:field="*{email}" name="email" placeholder="E-mail"/>
+        </label>
+        <div th:if="${#fields.hasErrors('email')}"
+             th:errors="*{email}"
+             th:errorclass="validation-error"></div>
+        <label>
+            <span for="password">Password</span>
+            <input id="password" type="text" th:field="*{password}" name="password" placeholder="Password"/>
+        </label>
+        <div th:if="${#fields.hasErrors('password')}"
+             th:errors="*{password}"
+             th:errorclass="validation-error"></div>
+
+
+        <button type="submit" style="width: 150px">Submit</button>
+    </form>
+</section>
+</body>
+</html>
