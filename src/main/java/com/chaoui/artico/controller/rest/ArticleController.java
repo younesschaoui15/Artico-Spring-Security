@@ -1,4 +1,4 @@
-package com.chaoui.artico.controller;
+package com.chaoui.artico.controller.rest;
 
 import com.chaoui.artico.dto.request.ArticleDTORequest;
 import com.chaoui.artico.dto.response.ArticleDTOResponse;
